@@ -26,3 +26,6 @@ python3 -m http.server 8080
 ```
 
 Open `index.html` in any modern browser. No build step required.
+
+## 🔗 Rasmiy portfolio
+Barcha XOLERIC loyihalari: **https://xolerc.github.io/mydrime/**

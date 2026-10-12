@@ -1,0 +1,226 @@
+
+
+/* === index.html dan ajratildi (XOLERIC SEO) === */
+:root {
+            --bg-color: #131314;
+            --text-color: #e3e3e3;
+            --primary-color: #8ab4f8;
+            --error-color: #f28b82;
+            --panel-bg: #1e1e1f;
+            --key-bg: #28292a;
+            --key-active: #3c4043;
+            --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-main);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Loading Ekran */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        .spinner {
+            width: 50px; height: 50px;
+            border: 4px solid var(--key-bg);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Header */
+        header {
+            width: 100%;
+            max-width: 1200px;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            z-index: 10;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container img {
+            height: 40px;
+            border-radius: 8px;
+        }
+
+        .stats-container {
+            display: flex;
+            gap: 15px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .stat-box {
+            color: #9aa0a6;
+        }
+        .stat-box span { color: var(--text-color); font-weight: 600; font-size: 1.2rem; }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            background: var(--key-bg);
+            border: none;
+            color: var(--text-color);
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            transition: all 0.2s ease;
+        }
+        .icon-btn:hover { background: var(--key-active); transform: scale(1.05); }
+
+        #installBtn {
+            display: none;
+            background: var(--primary-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        /* Asosiy qism */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Matn bloki - 2 qatorli ko'rinish */
+        .typing-area {
+            position: relative;
+            font-size: 1.8rem;
+            line-height: 2.5rem;
+            height: 5rem;
+            overflow: hidden;
+            width: 100%;
+            color: #5f6368;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .words-wrapper {
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .letter {
+            transition: color 0.1s ease;
+        }
+        .letter.correct { color: var(--text-color); }
+        .letter.incorrect { color: var(--error-color); text-decoration: underline; text-decoration-color: var(--error-color); }
+        
+        .cursor {
+            border-left: 2px solid var(--primary-color);
+            animation: blink 1s infinite;
+            margin-left: -2px;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .mobile-input {
+            position: absolute; top: -1000px; left: -1000px; opacity: 0;
+        }
+
+        /* Modal sozlamalar */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 100; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal.active { opacity: 1; pointer-events: all; }
+
+        .modal-content {
+            background: var(--panel-bg);
+            width: 90%; max-width: 500px;
+            padding: 30px; border-radius: 16px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #3c4043;
+        }
+
+        .modal-content h2 { color: var(--text-color); margin-bottom: 20px; font-weight: 500; }
+
+        .close-btn {
+            position: absolute; top: 20px; right: 20px;
+            background: none; border: none; color: #9aa0a6;
+            font-size: 1.5rem; cursor: pointer;
+        }
+        .close-btn:hover { color: var(--text-color); }
+
+        .topic-list {
+            display: flex; flex-direction: column; gap: 10px;
+            max-height: 50vh; overflow-y: auto; padding-right: 5px;
+        }
+        .topic-list::-webkit-scrollbar { width: 6px; }
+        .topic-list::-webkit-scrollbar-thumb { background: #3c4043; border-radius: 3px; }
+
+        .topic-btn {
+            background: transparent; color: var(--text-color);
+            border: 1px solid #3c4043; padding: 12px 16px;
+            border-radius: 8px; cursor: pointer; text-align: left;
+            font-size: 1rem; transition: all 0.2s;
+        }
+        .topic-btn:hover, .topic-btn.active { background: var(--key-active); border-color: var(--primary-color); }
+
+        .restart-btn {
+            margin: 40px auto 0; padding: 12px 30px;
+            background: transparent; color: var(--text-color);
+            border: 1px solid #3c4043; border-radius: 25px;
+            font-size: 1rem; cursor: pointer; transition: all 0.2s;
+        }
+        .restart-btn:hover { background: var(--key-active); }
+
+        @media (max-width: 768px) {
+            .typing-area { font-size: 1.4rem; line-height: 2rem; height: 4rem; }
+            .stats-container { font-size: 0.9rem; }
+            .stat-box span { font-size: 1rem; }
+            header { padding: 15px; }
+        }
